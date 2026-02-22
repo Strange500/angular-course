@@ -2,6 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { Task } from '../task.model';
 import { CardComponent } from "../../shared/card/card.component";
 import { DatePipe } from '@angular/common';
+import { TaskService } from '../task.service';
 
 @Component({
   selector: 'app-task-item',
@@ -12,9 +13,10 @@ import { DatePipe } from '@angular/common';
 })
 export class TaskItemComponent {
   task = input.required<Task>();
-  complete = output<string>()
+
+  constructor(private TaskService: TaskService) {}
 
   onCompleteTask() {
-    this.complete.emit(this.task().id);
+    this.TaskService.removeTask(this.task().id);
   }
 }
