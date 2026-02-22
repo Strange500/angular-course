@@ -1,10 +1,10 @@
 @if (isAddingTask) {
-    <app-new-task (stopAddingNewTask)="onSopAddTask()" (add)="onAddTask($event)"></app-new-task>
+    <app-new-task [userId]="user.id" (close)="onCloseAddTask()" ></app-new-task>
 }
 
 <section id="tasks">
     <header>
-        <h2>{{ user().name }}'s Tasks</h2>
+        <h2>{{ user.name }}'s Tasks</h2>
         <menu>
             <button (click)="onStartAddTask()">Add Task</button>
         </menu>
@@ -12,7 +12,7 @@
 
     <ul>
         <li>
-            @for (task of selectedUserTask(); track task.id) {
+            @for (task of selectedUserTask; track task.id) {
                 <app-task-item [task]="task" (complete)="onCompleteTask($event)" ></app-task-item>
             }
             

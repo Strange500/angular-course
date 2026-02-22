@@ -1,6 +1,7 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NewTaskData, Task } from '../task.model';
+import { TaskService } from '../task.service';
 
 @Component({
   selector: 'app-new-task',
@@ -9,23 +10,27 @@ import { NewTaskData, Task } from '../task.model';
   templateUrl: './new-task.component.html',
   styleUrl: './new-task.component.css'
 })
+
 export class NewTaskComponent {
-  stopAddingNewTask = output();
+  userId = input.required<string>();
+  close = output();
   enteredTitle = signal('');
   enteredSummary = signal('');
   enteredDueDate = signal('');
-  add = output<NewTaskData>();
+
+  constructor(private taskService: TaskService) {}
   
 
   onStopAddingNewTask() {
-    this.stopAddingNewTask.emit();
+    this.close.emit();
   }
 
   onSubmit() {
-    this.add.emit({
+    this.taskService.addTask({
       title: this.enteredTitle(),
       summary: this.enteredSummary(),
       date: this.enteredDueDate(),
-    })
+    }, this.userId());
+    this.close.emit();
   }
 }
