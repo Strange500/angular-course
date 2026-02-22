@@ -8,5 +8,5 @@ import { Component, input } from '@angular/core';
   styleUrl: './task.component.css'
 })
 export class TaskComponent {
-  name = input.required<string>();
+  name = input<string>();
 }

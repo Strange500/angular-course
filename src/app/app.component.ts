@@ -12,9 +12,13 @@ import { TaskComponent } from "./task/task.component";
 })
 export class AppComponent {
   users = DUMMY_USERS;
-  selecteduser = DUMMY_USERS[0];
+  selecteduserId = 'u1';
+
+  get selectedUser() {
+    return DUMMY_USERS.find((user) => user.id === this.selecteduserId);
+  }
 
   onSelectUser(id: string) {
-    this.selecteduser = DUMMY_USERS.find((user) => user.id === id)!;
+    this.selecteduserId = id;
   }
 }
