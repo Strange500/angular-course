@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { TaskItemComponent } from "./task-item/task-item.component";
 import { User } from '../user/user.model';
 
@@ -12,7 +12,7 @@ import { User } from '../user/user.model';
 
 export class TaskComponent {
   user = input.required<User>();
-  tasks = [
+  tasks = signal([
     {
     id: 't1',
     userId: 'u1',
@@ -36,7 +36,11 @@ export class TaskComponent {
       'Prepare and describe an issue template which will help with project management',
     dueDate: '2024-06-15',
   },
-  ];
+  ]);
 
-  selectedUserTask = computed(() => this.tasks.filter((t)=> t.userId === this.user().id));
+  selectedUserTask = computed(() => this.tasks().filter((t)=> t.userId === this.user().id));
+
+  onCompleteTask(id: string) {
+    this.tasks.update((currentTask) => currentTask.filter((t) => t.id !== id));
+  }
 }

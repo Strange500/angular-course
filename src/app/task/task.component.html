@@ -9,7 +9,7 @@
     <ul>
         <li>
             @for (task of selectedUserTask(); track task.id) {
-                <app-task-item [task]="task"></app-task-item>
+                <app-task-item [task]="task" (complete)="onCompleteTask($event)"></app-task-item>
             }
             
         </li>
