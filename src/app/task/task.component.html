@@ -1,5 +1,5 @@
 @if (isAddingTask) {
-    <app-new-task (stopAddingNewTask)="onSopAddTask()"></app-new-task>
+    <app-new-task (stopAddingNewTask)="onSopAddTask()" (add)="onAddTask($event)"></app-new-task>
 }
 
 <section id="tasks">
@@ -13,7 +13,7 @@
     <ul>
         <li>
             @for (task of selectedUserTask(); track task.id) {
-                <app-task-item [task]="task" (complete)="onCompleteTask($event)"></app-task-item>
+                <app-task-item [task]="task" (complete)="onCompleteTask($event)" ></app-task-item>
             }
             
         </li>

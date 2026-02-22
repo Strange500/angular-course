@@ -2,6 +2,8 @@ import { Component, computed, input, signal } from '@angular/core';
 import { TaskItemComponent } from "./task-item/task-item.component";
 import { User } from '../user/user.model';
 import { NewTaskComponent } from "./new-task/new-task.component";
+import { NewTaskData, Task } from './task.model';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
   selector: 'app-task',
@@ -52,6 +54,19 @@ export class TaskComponent {
   }
   
   onSopAddTask() {
+    this.isAddingTask = false;
+  }
+
+  onAddTask(taskData: NewTaskData) {
+    this.tasks.update((currenttask) => {
+    return [{
+        id: new Date().getTime().toString(),
+        userId: this.user().id,
+        title: taskData.title,
+        summary: taskData.summary,
+        dueDate: taskData.date,
+      }, ...currenttask]; 
+    });
     this.isAddingTask = false;
   }
 }
