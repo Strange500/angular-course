@@ -1,11 +1,12 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { TaskItemComponent } from "./task-item/task-item.component";
 import { User } from '../user/user.model';
+import { NewTaskComponent } from "./new-task/new-task.component";
 
 @Component({
   selector: 'app-task',
   standalone: true,
-  imports: [TaskItemComponent],
+  imports: [TaskItemComponent, NewTaskComponent],
   templateUrl: './task.component.html',
   styleUrl: './task.component.css'
 })
@@ -38,9 +39,19 @@ export class TaskComponent {
   },
   ]);
 
+  isAddingTask = false;
+
   selectedUserTask = computed(() => this.tasks().filter((t)=> t.userId === this.user().id));
 
   onCompleteTask(id: string) {
     this.tasks.update((currentTask) => currentTask.filter((t) => t.id !== id));
+  }
+
+  onStartAddTask() {
+    this.isAddingTask = true;
+  }
+  
+  onSopAddTask() {
+    this.isAddingTask = false;
   }
 }
